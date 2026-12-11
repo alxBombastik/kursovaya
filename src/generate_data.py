@@ -8,7 +8,7 @@ from tqdm import tqdm
 
 # Конфигурация
 OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "qwen2.5:3b"
+MODEL = "qwen3:4b"
 OUTPUT_FILE = "data/raw/exit_interviews.csv"
 TEXTS_PER_CLASS = 200
 
@@ -30,7 +30,7 @@ PROMPT_TEMPLATE = """
 - Не упоминай слово "{class_name}" напрямую.
 - Опиши конкретную ситуацию или чувства.
 
-Текст интервью:
+Текст интервью: /no_think
 """
 
 def generate_text(class_name, role):
@@ -41,9 +41,11 @@ def generate_text(class_name, role):
         "prompt": prompt,
         "stream": False,
         "options": {
-            "temperature": 0.8,  # Немного креативности для разнообразия
-            "top_p": 0.9,
-            "num_predict": 150   # Ограничиваем длину ответа (3-5 предложений)
+            "temperature": 0.7,
+            "top_p": 0.8,
+            "top_k": 20,
+            "min_p": 0.0,
+            "num_predict": 150
         }
     }
     
